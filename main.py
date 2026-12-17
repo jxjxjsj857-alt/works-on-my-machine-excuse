@@ -10,6 +10,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guard: the excuse must stay one line within the 280-char cap.
+    assert "\n" not in LINE and 1 <= len(LINE) <= 280
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
